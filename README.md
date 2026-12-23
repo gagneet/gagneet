@@ -59,8 +59,8 @@ Next.js patient management and adherence app, deployed with Terraform/Azure IaC,
 
 ## 🛡️ Cyber Security Work
 
-### 🔍 [Repository Lens](https://github.com/gagneet/repository-lens): Static Analysis for Full-Stack Apps
-A read-only scanner that maps a repository (Next.js, FastAPI, PostgreSQL) into an evidence graph without running the target code. It flags SQL string interpolation from request input, API calls with no matching handler, unknown columns and RLS/policy DDL, and ranks findings by exposure (live, unreachable or undeployed). Outputs SARIF for code-scanning tools, plus Mermaid, Markdown and generated OpenAPI docs.
+### 🔍 [Repository Lens](https://gagneet.com/repository-lens.html): Static Analysis for Full-Stack Apps
+A read-only scanner that shows how a repository connects, from page to endpoint to function to table, without running the target code. It reads JavaScript/TypeScript, HTML, Python, Java, C#, C and C++ with six SQL dialects and the main NoSQL stores. It draws an interactive offline map, names the features to re-test after a change, and flags SQL built from request input and API calls with no matching handler. Outputs SARIF for code-scanning tools, plus Mermaid, Markdown and generated OpenAPI docs.
 
 ### 📡 [LanInspector](https://github.com/gagneet/lan-sniffer): Network Inspection & Route Diagnosis
 A .NET 8 desktop app and CLI for networks you own. Packet capture with BPF filters, ARP analysis, device discovery, NAT and route diagnosis, Nmap and TShark integration, Tailscale subnet-route checks and a Flipper Zero 2.4 GHz band survey.

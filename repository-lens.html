@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script>
+        /* Theme init — prevents flash of wrong theme */
+        (function() {
+            var stored = localStorage.getItem('theme');
+            var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            var theme = stored || (prefersDark ? 'dark' : 'light');
+            if (theme === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+        })();
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Repository Lens | See how a codebase connects</title>
+    <meta name="description" content="Repository Lens reads a repository without running it and shows which page calls which endpoint, which function runs behind it, and which table it touches. Interactive map, change impact, security findings and SARIF.">
+    <meta name="author" content="Gagneet Singh">
+    <link rel="canonical" href="https://gagneet.com/repository-lens.html">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://gagneet.com/repository-lens.html">
+    <meta property="og:title" content="Repository Lens | See how a codebase connects">
+    <meta property="og:description" content="Follow any function from page to endpoint to table, and know what to re-test before you change it.">
+    <meta property="og:image" content="https://gagneet.com/src/repository-lens-map.png">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "Repository Lens",
+      "description": "Read-only static analysis that maps how the code of a repository connects.",
+      "url": "https://gagneet.com/repository-lens.html",
+      "applicationCategory": "DeveloperApplication",
+      "author": { "@type": "Person", "name": "Gagneet Singh", "url": "https://gagneet.com" }
+    }
+    </script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        /* Theme variables are the same as in index.html: change both together. */
+        :root {
+            /* Light theme (default) */
+            --bg-primary:   #f8fafc;
+            --bg-secondary: #ffffff;
+            --bg-alt:       #f1f5f9;
+            --bg-card:      #ffffff;
+            --bg-nav:       rgba(255,255,255,0.88);
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --text-muted:   #94a3b8;
+            --border:       #e2e8f0;
+            --border-subtle: rgba(0,0,0,0.06);
+            --accent:       #7c3aed;
+            --accent-hover: #6d28d9;
+            --accent-light: #a78bfa;
+            --accent2:      #6366f1;
+            --shadow-sm:    0 1px 3px rgba(0,0,0,0.08);
+            --shadow-md:    0 4px 16px rgba(0,0,0,0.1);
+            --shadow-lg:    0 20px 40px rgba(0,0,0,0.12);
+            --grid-color:   rgba(0,0,0,0.05);
+            --orb1:         rgba(124,58,237,0.07);
+            --orb2:         rgba(99,102,241,0.05);
+        }
+        [data-theme="dark"] {
+            --bg-primary:   #080e1a;
+            --bg-secondary: #0f1829;
+            --bg-alt:       #111f35;
+            --bg-card:      #111f35;
+            --bg-nav:       rgba(8,14,26,0.9);
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --text-muted:   #64748b;
+            --border:       #1e3050;
+            --border-subtle: rgba(255,255,255,0.06);
+            --accent:       #a78bfa;
+            --accent-hover: #c4b5fd;
+            --accent-light: #c4b5fd;
+            --accent2:      #818cf8;
+            --shadow-sm:    0 1px 3px rgba(0,0,0,0.4);
+            --shadow-md:    0 4px 16px rgba(0,0,0,0.5);
+            --shadow-lg:    0 20px 40px rgba(0,0,0,0.7);
+            --grid-color:   rgba(255,255,255,0.04);
+            --orb1:         rgba(167,139,250,0.1);
+            --orb2:         rgba(129,140,248,0.07);
+        }
+        *, *::before, *::after { box-sizing: border-box; }
+        html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+        body { margin: 0; font-family: 'Inter', sans-serif; font-size: 1rem; line-height: 1.7; background: var(--bg-primary); color: var(--text-primary); }
+        a { color: var(--accent); }
+        a:focus-visible, button:focus-visible, pre:focus-visible, .scroll:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+        h1, h2, h3, p { margin: 0; }
+        code, pre { font-family: 'JetBrains Mono', monospace; }
+        code { font-size: 0.86em; }
+        .wrap { max-width: 72rem; margin: 0 auto; padding: 0 1.5rem; }
+
+        header { position: sticky; top: 0; z-index: 5; background: var(--bg-nav); backdrop-filter: blur(20px); border-bottom: 1px solid var(--border); }
+        header .wrap { height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+        .brand { font-weight: 700; color: var(--text-primary); text-decoration: none; white-space: nowrap; }
+        .brand span { color: var(--accent); }
+        nav { display: flex; align-items: center; gap: 1.4rem; }
+        nav a { color: var(--text-secondary); text-decoration: none; font-size: 0.875rem; font-weight: 500; }
+        nav a:hover { color: var(--accent); }
+        .icon-btn { width: 36px; height: 36px; border-radius: 0.5rem; border: 1px solid var(--border); background: var(--bg-card); color: var(--text-secondary); cursor: pointer; display: flex; align-items: center; justify-content: center; }
+        .icon-sun { display: none; }
+        [data-theme="dark"] .icon-sun { display: block; }
+        [data-theme="dark"] .icon-moon { display: none; }
+
+        .hero { background: linear-gradient(140deg, #1e1b4b 0%, #2e2575 40%, #4c1d95 100%); color: #fff; padding: 4.5rem 0 11rem; }
+        .hero h1 { font-size: clamp(2.3rem, 6vw, 3.8rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.08; max-width: 15em; text-wrap: balance; }
+        .hero .name { font-weight: 600; color: #c4b5fd; margin-bottom: 0.9rem; }
+        .hero .lead { font-size: 1.12rem; color: #d9dcf0; max-width: 40rem; margin: 1.3rem 0 2rem; }
+        .actions { display: flex; flex-wrap: wrap; gap: 0.8rem; }
+        .btn { padding: 0.7rem 1.4rem; border-radius: 0.6rem; font-weight: 600; font-size: 0.93rem; text-decoration: none; border: 2px solid #fff; }
+        .btn-solid { background: #fff; color: #5b21b6; }
+        .btn-solid:hover { background: #ede9fe; }
+        .btn-line { color: #fff; border-color: rgba(255,255,255,0.5); }
+        .btn-line:hover { border-color: #fff; }
+        .hero a:focus-visible { outline-color: #fff; }
+
+        figure { margin: 0; }
+        figure img { display: block; width: 100%; height: auto; border-radius: 0.75rem; border: 1px solid var(--border); box-shadow: var(--shadow-lg); }
+        figcaption { margin-top: 0.8rem; font-size: 0.88rem; color: var(--text-secondary); }
+        .hero-shot { margin-top: -8.5rem; }
+
+        section { padding: 4.5rem 0 0; }
+        section:last-of-type { padding-bottom: 5rem; }
+        h2 { font-size: clamp(1.6rem, 3.5vw, 2.2rem); font-weight: 800; letter-spacing: -0.025em; line-height: 1.2; text-wrap: balance; }
+        h3 { font-size: 1.02rem; font-weight: 700; }
+        .intro { color: var(--text-secondary); max-width: 44rem; margin: 0.8rem 0 2rem; }
+        .two { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 2.5rem; align-items: start; }
+        .muted { color: var(--text-secondary); }
+        .two p + p { margin-top: 1rem; }
+
+        .rows { display: grid; grid-template-columns: 1fr 1fr; gap: 0 2.5rem; margin: 0; }
+        .rows > div { border-top: 1px solid var(--border); padding: 1.1rem 0; }
+        .rows dt { font-weight: 700; }
+        .rows dd { margin: 0.25rem 0 0; color: var(--text-secondary); font-size: 0.94rem; }
+
+        pre { margin: 0; padding: 1.25rem 1.4rem; background: #0f172a; color: #e2e8f0; border: 1px solid var(--border); border-radius: 0.75rem; overflow-x: auto; font-size: 0.82rem; line-height: 1.75; }
+        pre b { color: #c4b5fd; font-weight: 600; }
+
+        .scroll { overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+        th, td { text-align: left; vertical-align: top; padding: 0.75rem 1.25rem 0.75rem 0; border-bottom: 1px solid var(--border); }
+        thead th { font-weight: 600; color: var(--text-secondary); font-size: 0.85rem; }
+        tbody th { font-weight: 600; white-space: nowrap; }
+        td { color: var(--text-secondary); }
+        .group th { padding-top: 1.8rem; font-size: 1.02rem; font-weight: 700; }
+
+        ul.plain { margin: 0; padding-left: 1.15rem; color: var(--text-secondary); }
+        ul.plain li + li { margin-top: 0.55rem; }
+        footer { border-top: 1px solid var(--border); padding: 2rem 0; font-size: 0.86rem; color: var(--text-secondary); }
+        footer .wrap { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; justify-content: space-between; }
+
+        @media (max-width: 768px) {
+            nav a { display: none; }
+            .two, .rows { grid-template-columns: minmax(0,1fr); }
+            .hero { padding: 3rem 0 6rem; }
+            .hero-shot { margin-top: -4rem; }
+        }
+        @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="wrap">
+        <a href="index.html" class="brand">Gagneet <span>Singh</span></a>
+        <nav aria-label="Page">
+            <a href="#map">Map</a>
+            <a href="#impact">Impact</a>
+            <a href="#findings">Findings</a>
+            <a href="#commands">Commands</a>
+            <a href="#languages">Languages</a>
+            <a href="#start">Using it</a>
+            <button id="theme-toggle" class="icon-btn" aria-label="Toggle theme">
+                <svg class="icon-sun" width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="5"/><path stroke-linecap="round" d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+                </svg>
+                <svg class="icon-moon" width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                </svg>
+            </button>
+        </nav>
+    </div>
+</header>
+
+<main>
+<div class="hero">
+    <div class="wrap">
+        <p class="name">Repository Lens</p>
+        <h1>See how a codebase connects before you change it</h1>
+        <p class="lead">
+            Which page calls this endpoint? Which function runs behind it, and which table does it write?
+            Repository Lens answers from the source code alone. It never runs, imports or installs what it reads,
+            and it never connects to a database.
+        </p>
+        <div class="actions">
+            <a class="btn btn-solid" href="#map">See what it answers</a>
+            <a class="btn btn-line" href="#commands">All features</a>
+        </div>
+    </div>
+</div>
+
+<div class="wrap hero-shot">
+    <figure>
+        <img src="src/repository-lens-map.png" width="1400" height="800"
+            alt="The interactive map of a sample shop, branching from the repository to its invoices, orders and products features, then to pages, endpoints, functions and tables">
+        <figcaption>The map of a small invented shop, as <code>repolens map</code> wrote it.</figcaption>
+    </figure>
+</div>
+
+<section id="map">
+    <div class="wrap">
+        <h2>One map, from page to table</h2>
+        <p class="intro">
+            <code>repolens map</code> writes a single HTML file that works offline. Every page, endpoint, function and table
+            opens both ways: what reaches it, and what it reaches. Solid lines are links the code confirms;
+            dashed and dotted lines are likely or uncertain ones.
+        </p>
+        <dl class="rows">
+            <div><dt>What runs this function?</dt><dd>Walks back to the pages, endpoints and scripts that start it.</dd></div>
+            <div><dt>What breaks if I change it?</dt><dd>Everything it can affect, with the list of what to test again.</dd></div>
+            <div><dt>How does this page reach the database?</dt><dd>The path to the nearest table or collection, and the others behind it.</dd></div>
+            <div><dt>What do these features share?</dt><dd>Compares up to three features by the functions, endpoints and tables they have in common.</dd></div>
+            <div><dt>What is not connected?</dt><dd>Code the scan found no link to, grouped by the reason.</dd></div>
+            <div><dt>Where do the languages meet?</dt><dd>Links that cross from one language to another, and stores that several of them use.</dd></div>
+        </dl>
+        <p class="muted" style="margin-top:1.5rem">
+            Search by name, filter by language or link type, save the drawing as SVG, or copy a link to the exact view.
+            With <code>--links</code>, every file and line opens in VS Code or on your Git host.
+        </p>
+    </div>
+</section>
+
+<section id="impact">
+    <div class="wrap">
+        <h2>Know what to re-test</h2>
+        <p class="intro">
+            Run it before you open a pull request. It compares your working tree with a commit or branch and names the
+            features, pages and endpoints that the changed functions reach.
+        </p>
+        <div class="two">
+            <pre tabindex="0" aria-label="Example output of repolens features --changed">$ <b>repolens features --changed</b>
+Changed since HEAD (3eb8c87e3a21): 1 function(s) in 1 file(s)
+  formatMoney (lib/money.ts:1): shared: run by 3 features: invoices, orders, products
+Re-test:
+  invoices: /invoices, POST /api/invoices
+  orders: /orders
+  products: /products</pre>
+            <div class="muted">
+                <p>In the sample shop, one edit to a price formatter reaches all three features. Neither the file name nor the diff tells you that.</p>
+                <p><code>repolens features --function formatMoney</code> asks the same of one function. It adds the path each feature takes to it, the tables it touches and the tests that reach it.</p>
+                <p>Shared tables count too. Below, invoices writes the orders table that orders reads, a link that a search for shared functions would miss.</p>
+            </div>
+        </div>
+        <figure style="margin-top:2.5rem">
+            <img src="src/repository-lens-features.png" width="1400" height="800" loading="lazy"
+                 alt="Features view comparing orders and invoices: seven functions only orders runs, three that both run, seven only invoices runs, and one shared table">
+            <figcaption>Two features side by side. The red triangles mark shared functions to change with care, and say why.</figcaption>
+        </figure>
+    </div>
+</section>
+
+<section id="findings">
+    <div class="wrap">
+        <h2>Security findings with the line that caused them</h2>
+        <p class="intro">
+            Each finding gets a priority from P0 to P3, based on how serious it is, how sure the tool is and who can reach the code.
+        </p>
+        <pre tabindex="0" aria-label="Example output of repolens report">$ <b>repolens report --only security,performance,stack</b>
+1 findings: P0 0, P1 1, P2 0, P3 0  (no baseline)
+  P1 high     security/sql-string-interpolation    app/api/orders/search/route.ts:4</pre>
+        <div class="two" style="margin-top:2rem">
+            <div>
+                <h3>What it checks</h3>
+                <ul class="plain" style="margin-top:0.7rem">
+                    <li>SQL built from request input, in every programming language it reads</li>
+                    <li>Requests that no handler serves, or that use the wrong method</li>
+                    <li>FastAPI routes without a visible login or ownership check</li>
+                    <li>Blocking calls in async Python, queries inside loops and fetches without a limit</li>
+                    <li>Risky Alembic migrations, including missing row-level security</li>
+                    <li>PostgreSQL columns that the schema does not define</li>
+                </ul>
+            </div>
+            <div>
+                <h3>How it fits your pipeline</h3>
+                <ul class="plain" style="margin-top:0.7rem">
+                    <li>SARIF 2.1.0 output for code-scanning tools</li>
+                    <li>A baseline of known findings, so a build fails only on new ones</li>
+                    <li>ruff, bandit, semgrep and your own commands in the same report</li>
+                    <li><code>repolens init --ci github</code> writes a ready GitHub Actions workflow</li>
+                    <li>A pull request summary of features to re-test, which never blocks a merge</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="commands">
+    <div class="wrap">
+        <h2>Everything it can do</h2>
+        <p class="intro">One command line tool. Results are plain files: HTML, Markdown, JSON, Mermaid and SARIF.</p>
+        <div class="scroll" tabindex="0" role="region" aria-label="Commands">
+        <table>
+            <thead><tr><th scope="col">Command</th><th scope="col">What you get</th></tr></thead>
+            <tbody>
+                <tr class="group"><th colspan="2" scope="colgroup">Understand the code</th></tr>
+                <tr><th scope="row"><code>map</code></th><td>The interactive offline map, for the whole repository, one feature or a search</td></tr>
+                <tr><th scope="row"><code>features</code></th><td>Which feature runs which function, what they share and what a change can break</td></tr>
+                <tr><th scope="row"><code>analyze</code></th><td>The full evidence graph as JSON, with a report, a Mermaid diagram and SARIF</td></tr>
+                <tr><th scope="row"><code>impact</code></th><td>A lower-level explorer for querying the graph</td></tr>
+                <tr class="group"><th colspan="2" scope="colgroup">Find problems</th></tr>
+                <tr><th scope="row"><code>report</code></th><td>Every configured check in one prioritised report</td></tr>
+                <tr><th scope="row"><code>gates</code></th><td>Confirms that each validation script is run by something, and can fail</td></tr>
+                <tr class="group"><th colspan="2" scope="colgroup">Write the documentation</th></tr>
+                <tr><th scope="row"><code>docs generate</code></th><td>OpenAPI, an ER diagram, architecture, debugging and feature pages, from the code</td></tr>
+                <tr><th scope="row"><code>docs coverage</code></th><td>Docstring coverage that is not allowed to fall</td></tr>
+                <tr><th scope="row"><code>docs build</code></th><td>Code reference pages for Python and TypeScript</td></tr>
+                <tr class="group"><th colspan="2" scope="colgroup">Keep a codebase tidy</th></tr>
+                <tr><th scope="row"><code>lens</code></th><td>A function index; <code>lens similar</code> finds an existing helper before you write another</td></tr>
+                <tr><th scope="row"><code>owners</code></th><td>Checks an index of which code owns which capability</td></tr>
+                <tr><th scope="row"><code>featuretrace</code></th><td>Maps, audits and drafts feature markers in the source</td></tr>
+                <tr><th scope="row"><code>artefacts</code></th><td>Rebuilds generated files after a merge</td></tr>
+                <tr class="group"><th colspan="2" scope="colgroup">Set up and integrate</th></tr>
+                <tr><th scope="row"><code>init</code></th><td>Settings, rules documents and a CI workflow; <code>--dry-run</code> shows the settings file first</td></tr>
+                <tr><th scope="row"><code>rules</code></th><td>Lists or prints the portable rules documents</td></tr>
+                <tr><th scope="row"><code>serve</code></th><td>The same analysis as a token-protected local API, with Swagger UI</td></tr>
+                <tr><th scope="row"><code>api export</code></th><td>OpenAPI and Postman files for that API</td></tr>
+            </tbody>
+        </table>
+        </div>
+    </div>
+</section>
+
+<section id="languages">
+    <div class="wrap">
+        <h2>Languages and databases</h2>
+        <p class="intro">One scan reads them all and joins them where they meet. Others can be added as plugins.</p>
+        <div class="scroll" tabindex="0" role="region" aria-label="Languages and databases">
+        <table>
+            <thead><tr><th scope="col">Language</th><th scope="col">What it follows</th></tr></thead>
+            <tbody>
+                <tr><th scope="row">JavaScript, TypeScript</th><td>React, Next.js pages, routes and server actions, requests, SQL and ORMs</td></tr>
+                <tr><th scope="row">Python</th><td>FastAPI, SQLAlchemy, SQL, MongoDB and Alembic</td></tr>
+                <tr><th scope="row">Java</th><td>Spring MVC, JAX-RS, HTTP clients, JDBC and JPA</td></tr>
+                <tr><th scope="row">C#</th><td>ASP.NET Core, HTTP clients, EF Core, Dapper and ADO.NET</td></tr>
+                <tr><th scope="row">C, C++</th><td>Calls, includes, SQL client libraries, and exports to Java and C#</td></tr>
+                <tr><th scope="row">HTML</th><td>Pages, links, forms and scripts</td></tr>
+            </tbody>
+            <thead><tr><th scope="col" style="padding-top:2.2rem">Database</th><th scope="col" style="padding-top:2.2rem">Where it is read</th></tr></thead>
+            <tbody>
+                <tr><th scope="row">PostgreSQL</th><td>The deepest support: tables, policies, routines and unknown columns</td></tr>
+                <tr><th scope="row">Other SQL</th><td>MySQL, SQL Server, Oracle, DB2 and SQLite, in <code>.sql</code> files and in code</td></tr>
+                <tr><th scope="row">MongoDB</th><td>Python, JavaScript/TypeScript, Java and C#</td></tr>
+                <tr><th scope="row">Other stores</th><td>Redis, DynamoDB, Elasticsearch, OpenSearch, Firestore and Neo4j in Python and JavaScript/TypeScript; Cassandra in Python</td></tr>
+            </tbody>
+        </table>
+        </div>
+    </div>
+</section>
+
+<section id="limits">
+    <div class="wrap two">
+        <div>
+            <h2>What it will not claim</h2>
+            <p class="muted" style="margin-top:0.8rem">Static analysis sees what the source says, not what happens at run time. The reports keep that difference visible.</p>
+        </div>
+        <ul class="plain">
+            <li>“No link found” means the scan looked and found nothing. It is not proof that code is unused, or advice to delete it.</li>
+            <li>If a supported file cannot be read, the analysis is marked incomplete and says which one.</li>
+            <li>An empty findings list means these checks found nothing. It does not mean the code is secure.</li>
+            <li>A feature is a route area such as <code>/orders</code>, not a business feature.</li>
+            <li>It works on one local checkout. There is no hosted service and no sign-in.</li>
+        </ul>
+    </div>
+</section>
+
+<section id="start">
+    <div class="wrap">
+        <h2>What using it looks like</h2>
+        <p class="intro">It runs on your own machine with Python and git. The repository you scan needs no changes.</p>
+        <div class="two">
+            <pre tabindex="0" aria-label="Sample commands">$ <b>cd ~/shop</b>
+$ <b>repolens map</b>
+$ <b>repolens features --changed</b>
+$ <b>repolens analyze</b>
+$ <b>repolens report</b></pre>
+            <div class="muted">
+                <p>Draw the map, list what your change affects, then read the findings. Each result is a file you can open, attach to a review or keep.</p>
+                <p><code>map</code>, <code>features</code> and <code>analyze</code> run nothing from the repository. <code>report</code> also runs the commands listed in that repository’s own settings, so use it only on code you trust.</p>
+            </div>
+        </div>
+        <p class="muted" style="margin-top:1.5rem">The source code is not public. For questions or a demonstration, <a href="mailto:gagneet@gagneet.com">email me</a>.</p>
+    </div>
+</section>
+</main>
+
+<footer>
+    <div class="wrap">
+        <span>&copy; 2026 Gagneet Singh</span>
+        <span><a href="index.html#projects">More projects</a></span>
+    </div>
+</footer>
+
+<script>
+    /* Same behaviour and storage key as index.html */
+    document.getElementById('theme-toggle').addEventListener('click', function() {
+        var root = document.documentElement;
+        var isDark = root.getAttribute('data-theme') === 'dark';
+        if (isDark) root.removeAttribute('data-theme');
+        else root.setAttribute('data-theme', 'dark');
+        localStorage.setItem('theme', isDark ? 'light' : 'dark');
+    });
+</script>
+</body>
+</html>
