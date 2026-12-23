@@ -7,11 +7,13 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 Two unrelated things share the `gagneet/gagneet` repo (public on GitHub):
 
 1. **GitHub profile README** (`README.md`): rendered on github.com/gagneet. `README_backup.md` is an older version.
-2. **Personal website for gagneet.com** (`index.html`, `robots.txt`, `sitemap.xml`, `ads.txt`, `src/*.gif`). `index.html.bak` is the pre-redesign original, kept for reference. Don't edit it.
+2. **Personal website for gagneet.com** (`index.html`, `repository-lens.html`, `robots.txt`, `sitemap.xml`, `ads.txt`, `src/*.gif`). `index.html.bak` is the pre-redesign original, kept for reference. Don't edit it.
 
 It also holds ops notes for the self-hosted server (`PM2_QUICK_REFERENCE.md`, `MAIL_SERVER_QUICK_REFERENCE.md`, `SSL_CERTIFICATE_INSTALLATION*.md`). They cover PM2 apps (healthapp on port 3002, hamees on 3009) and a Mailu mail server behind a Cloudflare tunnel. These are runbooks, not code.
 
 There is no build, no package manager, no lint and no tests. To preview the site, open `index.html` or serve the folder (`python3 -m http.server`).
+
+**Saving is deploying.** nginx on this server serves this folder directly as gagneet.com, so a saved edit is live at once, before any commit. Draft unfinished work outside the folder. Only `.md`, `.bak` and hidden files are blocked (in `/etc/nginx/sites-available/gagneet`); any other file saved here is public.
 
 ## Website architecture (`index.html`)
 
@@ -22,6 +24,10 @@ Everything is in one file: markup, a large inline `<style>` block and a small in
 - **Sections** are `<section id="about|projects|experience|contact">` plus a hero section. Nav links in the header and in `#mobile-nav` point to these ids.
 - **Scroll reveal**: add the `.reveal` class to an element. An IntersectionObserver adds `.visible` when it scrolls into view.
 - **SEO/ads**: the `<head>` has meta, canonical, Open Graph and JSON-LD (`application/ld+json`) person data, plus the AdSense script. `ads.txt` must keep the matching publisher id (`pub-1599099437795468`). If you change your title, role or positioning, update the JSON-LD and meta tags too, and bump `lastmod` in `sitemap.xml`.
+
+### `repository-lens.html`
+
+A standalone feature page for Repository Lens, linked from its project card and the footer in `index.html`. It doesn't use Tailwind. It has its own copy of the theme variables, the `<head>` theme script and the toggle handler, so change those in both files. The tool's source is private: don't add links to its repo, install steps or downloads. Its screenshots (`src/repository-lens-*.png`) and sample output come from an invented shop. Images are cached for a year, so give a replacement a new file name.
 
 ## CI
 
