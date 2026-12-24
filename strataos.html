@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="src/site-1.js"></script>
+    <title>StrataOS | Strata management for many buildings</title>
+    <meta name="description" content="A multi-tenant strata management platform for NSW and ACT buildings: ledger, levies, invoices, work orders, voting, compliance and a resident portal.">
+    <meta name="author" content="Gagneet Singh">
+    <link rel="canonical" href="https://gagneet.com/strataos.html">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://gagneet.com/strataos.html">
+    <meta property="og:title" content="StrataOS | Strata management for many buildings">
+    <meta property="og:description" content="A multi-tenant strata management platform for NSW and ACT buildings: ledger, levies, invoices, work orders, voting, compliance and a resident portal.">
+    <meta property="og:image" content="https://gagneet.com/src/strataos-east-gate.jpg">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "StrataOS",
+      "description": "A multi-tenant strata management platform for NSW and ACT buildings: ledger, levies, invoices, work orders, voting, compliance and a resident portal.",
+      "url": "https://gagneet.com/strataos.html",
+      "applicationCategory": "BusinessApplication",
+      "author": { "@type": "Person", "name": "Gagneet Singh", "url": "https://gagneet.com" }
+    }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;700;800&family=Red+Hat+Mono:wght@400;600&family=Red+Hat+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="src/site-1.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+    <div class="wrap">
+        <a href="index.html" class="brand">Gagneet Singh</a>
+        <nav aria-label="Main">
+            <a href="index.html#products">Products</a>
+            <a href="index.html#leadership">Leadership</a>
+            <a href="index.html#ai">AI delivery</a>
+            <a href="index.html#security">Security</a>
+            <a href="index.html#experience">Experience</a>
+            <a href="index.html#contact">Contact</a>
+        </nav>
+        <button id="theme-toggle" class="icon-btn" aria-label="Switch between light and dark">
+            <svg class="icon-sun" width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path stroke-linecap="round" d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+            <svg class="icon-moon" width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+    </div>
+</header>
+
+<main id="main">
+<div class="hero has-shot" style="--hero:#1d4a40">
+    <div class="wrap">
+        <p class="name">StrataOS</p>
+        <h1>Strata management that keeps every building’s money and records apart</h1>
+        <p class="lead">StrataOS gives managers, committees and residents one place for levies, repairs, meetings and records under NSW and ACT strata law. It powers East Gate Residences in Canberra.</p>
+        <div class="actions">
+            <a class="btn btn-solid" href="https://eastgateresidences.com.au/">Visit East Gate Residences</a>
+            <a class="btn btn-line" href="mailto:gagneet@gagneet.com">Ask for a demonstration</a>
+        </div>
+    </div>
+</div>
+
+<div class="wrap hero-shot">
+    <figure>
+        <img src="src/strataos-east-gate.jpg" width="1400" height="800" alt="The East Gate Residences website, with a photograph of the apartment buildings">
+        <figcaption>The public site of East Gate Residences, which runs on StrataOS.</figcaption>
+    </figure>
+</div>
+
+<section>
+    <div class="wrap">
+        <h2>What it covers</h2>
+        <p class="intro">The same platform serves the manager doing the accounts, the committee approving the work and the resident reporting a leak.</p>
+        <dl class="rows">
+            <div><dt>Money</dt><dd>A double-entry ledger, levy runs, arrears and trust accounts.</dd></div>
+            <div><dt>Supplier invoices</dt><dd>AI reads the invoice; people approve the payment.</dd></div>
+            <div><dt>Repairs</dt><dd>Requests, work orders, preventive maintenance and a register of defects.</dd></div>
+            <div><dt>Meetings and votes</dt><dd>AGMs, motions, proposals and conflict of interest declarations.</dd></div>
+            <div><dt>Compliance</dt><dd>Fire safety, lifts, pools and incidents, with their due dates.</dd></div>
+            <div><dt>Residents</dt><dd>A portal with levy history, documents, chat and a marketplace.</dd></div>
+        </dl>
+    </div>
+</section>
+
+<section class="band">
+    <div class="wrap">
+        <h2>Decisions that shaped it</h2>
+        <p class="intro">Buildings trust the platform with other people’s money, so the rules live as low in the system as they can.</p>
+        <dl class="claims">
+            <div><dt>Separate buildings inside the database</dt><dd>PostgreSQL row-level security keeps each building’s records apart, and tests prove that one can’t see another. A mistake in application code is not the only barrier.</dd></div>
+            <div><dt>Change the database without stopping the business</dt><dd>The move from MongoDB to PostgreSQL goes one area and one building at a time. Both stores are read and compared before the new one takes over.</dd></div>
+            <div><dt>One formula for each figure</dt><dd>Each financial figure has a single implementation that every screen calls, so two screens can’t disagree about a balance.</dd></div>
+            <div><dt>Keep records for seven years</dt><dd>Records are archived, not erased, so an auditor can see what happened.</dd></div>
+        </dl>
+    </div>
+</section>
+
+<section>
+    <div class="wrap two">
+        <div>
+            <h2>How it is built</h2>
+            <table style="margin-top:1rem">
+                <tbody>
+                    <tr><th scope="row">Interface</th><td>Next.js 16 and React 19</td></tr>
+                    <tr><th scope="row">Services</th><td>Python and FastAPI, with Redis and Temporal for background work</td></tr>
+                    <tr><th scope="row">Data</th><td>PostgreSQL with row-level security, and MongoDB during the move</td></tr>
+                    <tr><th scope="row">Checks</th><td>14,000+ backend tests, Playwright, and k6 load tests</td></tr>
+                    <tr><th scope="row">Money</th><td>Stored as whole cents</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div>
+            <h2>Where it stands</h2>
+            <ul class="plain" style="margin-top:1.4rem">
+                <li>In production for East Gate Residences.</li>
+                <li>The database move is still in progress.</li>
+                <li>Built around NSW and ACT strata law.</li>
+                <li>The source code is private.</li>
+            </ul>
+        </div>
+    </div>
+</section>
+</main>
+
+<footer>
+    <div class="wrap">
+        <h2>Product overviews</h2>
+        <ul>
+            <li><a href="strataos.html">StrataOS</a></li>
+            <li><a href="aetherlearn.html">AetherLearn</a></li>
+            <li><a href="property-calculator.html">Property Calculator</a></li>
+            <li><a href="retirement-calculator.html">Retirement Calculator</a></li>
+            <li><a href="home-expenses.html">Home Expenses</a></li>
+            <li><a href="skillsapien.html">SkillSapien</a></li>
+            <li><a href="hamees-attire.html">Hamees Attire</a></li>
+            <li><a href="healthcare-platform.html">Healthcare Platform</a></li>
+            <li><a href="repository-lens.html">Repository Lens</a></li>
+            <li><a href="lan-inspector.html">LanInspector</a></li>
+        </ul>
+        <p>&copy; 2026 Gagneet Singh. <a href="mailto:gagneet@gagneet.com">Email</a>, <a href="https://linkedin.com/in/gagneet">LinkedIn</a>, <a href="https://github.com/gagneet">GitHub</a></p>
+    </div>
+</footer>
+</body>
+</html>

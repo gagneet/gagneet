@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="src/site-1.js"></script>
+    <title>LanInspector | Find out what is happening on your own network</title>
+    <meta name="description" content="An open source .NET desktop app and command line tool for inspecting networks you own: device discovery, route diagnosis, packet capture and more.">
+    <meta name="author" content="Gagneet Singh">
+    <link rel="canonical" href="https://gagneet.com/lan-inspector.html">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://gagneet.com/lan-inspector.html">
+    <meta property="og:title" content="LanInspector | Find out what is happening on your own network">
+    <meta property="og:description" content="An open source .NET desktop app and command line tool for inspecting networks you own: device discovery, route diagnosis, packet capture and more.">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "LanInspector",
+      "description": "An open source .NET desktop app and command line tool for inspecting networks you own: device discovery, route diagnosis, packet capture and more.",
+      "url": "https://gagneet.com/lan-inspector.html",
+      "applicationCategory": "UtilitiesApplication",
+      "author": { "@type": "Person", "name": "Gagneet Singh", "url": "https://gagneet.com" }
+    }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;700;800&family=Red+Hat+Mono:wght@400;600&family=Red+Hat+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="src/site-1.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+    <div class="wrap">
+        <a href="index.html" class="brand">Gagneet Singh</a>
+        <nav aria-label="Main">
+            <a href="index.html#products">Products</a>
+            <a href="index.html#leadership">Leadership</a>
+            <a href="index.html#ai">AI delivery</a>
+            <a href="index.html#security">Security</a>
+            <a href="index.html#experience">Experience</a>
+            <a href="index.html#contact">Contact</a>
+        </nav>
+        <button id="theme-toggle" class="icon-btn" aria-label="Switch between light and dark">
+            <svg class="icon-sun" width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path stroke-linecap="round" d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+            <svg class="icon-moon" width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+    </div>
+</header>
+
+<main id="main">
+<div class="hero" style="--hero:#1b3a4f">
+    <div class="wrap">
+        <p class="name">LanInspector</p>
+        <h1>Find out what is on your network, and why you can’t reach it</h1>
+        <p class="lead">LanInspector is a desktop app and command line tool for networks you own. It finds devices, explains the route to them, and says how sure it is of each answer.</p>
+        <div class="actions">
+            <a class="btn btn-solid" href="https://github.com/gagneet/lan-sniffer">View on GitHub</a>
+        </div>
+    </div>
+</div>
+
+<section>
+    <div class="wrap">
+        <h2>The questions it answers</h2>
+        <p class="intro">It grew out of real home and office network problems, so it is organised around questions, not protocols.</p>
+        <dl class="rows">
+            <div><dt>Where is my server today?</dt><dd>Follows a device whose address keeps changing.</dd></div>
+            <div><dt>What is connected?</dt><dd>Lists devices as local, routed, behind a router, or unreachable.</dd></div>
+            <div><dt>Why does this work on one Wi-Fi and not another?</dt><dd>Traces the route and points out what is in the way.</dd></div>
+            <div><dt>What is exposed?</dt><dd>Checks for open remote access, web and file sharing ports.</dd></div>
+            <div><dt>Who is using the connection?</dt><dd>Captures and summarises the traffic this machine can see.</dd></div>
+            <div><dt>What is the best way in?</dt><dd>Recommends a direct address, Tailscale or a subnet route.</dd></div>
+        </dl>
+    </div>
+</section>
+
+<section class="band">
+    <div class="wrap">
+        <h2>Decisions that shaped it</h2>
+        <p class="intro">A diagnostic tool that guesses is worse than none.</p>
+        <dl class="claims">
+            <div><dt>Rank the evidence</dt><dd>Answers combine several sources, are tested with a real connection, and are marked when they can’t be verified.</dd></div>
+            <div><dt>Work without special access</dt><dd>Route and remote access checks run as a normal user. Only packet capture needs more.</dd></div>
+            <div><dt>Build on trusted tools</dt><dd>Nmap and Wireshark add detail when they are installed, but nothing depends on them.</dd></div>
+            <div><dt>Separate the engine from the screen</dt><dd>The same core serves Windows, Linux and macOS on the command line, and the Windows desktop app.</dd></div>
+        </dl>
+    </div>
+</section>
+
+<section>
+    <div class="wrap two">
+        <div>
+            <h2>How it is built</h2>
+            <table style="margin-top:1rem">
+                <tbody>
+                    <tr><th scope="row">Core and command line</th><td>.NET 8, for Windows, Linux and macOS</td></tr>
+                    <tr><th scope="row">Desktop app</th><td>WPF, for Windows</td></tr>
+                    <tr><th scope="row">Works with</th><td>Nmap, Wireshark, Tailscale, AdGuard Home, Pi-hole and SNMP</td></tr>
+                    <tr><th scope="row">Source</th><td>Public on GitHub</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div>
+            <h2>Use it responsibly</h2>
+            <ul class="plain" style="margin-top:1.4rem">
+                <li>Only inspect networks that you own or have permission to test.</li>
+                <li>Packet capture sees only the traffic that reaches your machine.</li>
+                <li>The desktop app is for Windows. Linux and macOS have the command line tool.</li>
+            </ul>
+        </div>
+    </div>
+</section>
+</main>
+
+<footer>
+    <div class="wrap">
+        <h2>Product overviews</h2>
+        <ul>
+            <li><a href="strataos.html">StrataOS</a></li>
+            <li><a href="aetherlearn.html">AetherLearn</a></li>
+            <li><a href="property-calculator.html">Property Calculator</a></li>
+            <li><a href="retirement-calculator.html">Retirement Calculator</a></li>
+            <li><a href="home-expenses.html">Home Expenses</a></li>
+            <li><a href="skillsapien.html">SkillSapien</a></li>
+            <li><a href="hamees-attire.html">Hamees Attire</a></li>
+            <li><a href="healthcare-platform.html">Healthcare Platform</a></li>
+            <li><a href="repository-lens.html">Repository Lens</a></li>
+            <li><a href="lan-inspector.html">LanInspector</a></li>
+        </ul>
+        <p>&copy; 2026 Gagneet Singh. <a href="mailto:gagneet@gagneet.com">Email</a>, <a href="https://linkedin.com/in/gagneet">LinkedIn</a>, <a href="https://github.com/gagneet">GitHub</a></p>
+    </div>
+</footer>
+</body>
+</html>
