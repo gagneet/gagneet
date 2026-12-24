@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="src/site-1.js"></script>
+    <title>Healthcare Platform | Care plans, consultations and safer prescribing</title>
+    <meta name="description" content="A healthcare platform in development: care plans, medication safety checks, video consultations, lab results and patient monitoring.">
+    <meta name="author" content="Gagneet Singh">
+    <link rel="canonical" href="https://gagneet.com/healthcare-platform.html">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://gagneet.com/healthcare-platform.html">
+    <meta property="og:title" content="Healthcare Platform | Care plans, consultations and safer prescribing">
+    <meta property="og:description" content="A healthcare platform in development: care plans, medication safety checks, video consultations, lab results and patient monitoring.">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "Healthcare Platform",
+      "description": "A healthcare platform in development: care plans, medication safety checks, video consultations, lab results and patient monitoring.",
+      "url": "https://gagneet.com/healthcare-platform.html",
+      "applicationCategory": "HealthApplication",
+      "author": { "@type": "Person", "name": "Gagneet Singh", "url": "https://gagneet.com" }
+    }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;700;800&family=Red+Hat+Mono:wght@400;600&family=Red+Hat+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="src/site-1.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+    <div class="wrap">
+        <a href="index.html" class="brand">Gagneet Singh</a>
+        <nav aria-label="Main">
+            <a href="index.html#products">Products</a>
+            <a href="index.html#leadership">Leadership</a>
+            <a href="index.html#ai">AI delivery</a>
+            <a href="index.html#security">Security</a>
+            <a href="index.html#experience">Experience</a>
+            <a href="index.html#contact">Contact</a>
+        </nav>
+        <button id="theme-toggle" class="icon-btn" aria-label="Switch between light and dark">
+            <svg class="icon-sun" width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path stroke-linecap="round" d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+            <svg class="icon-moon" width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+    </div>
+</header>
+
+<main id="main">
+<div class="hero" style="--hero:#1c4470">
+    <div class="wrap">
+        <p class="name">Healthcare Platform</p>
+        <h1>Help patients stay on their care plan between appointments</h1>
+        <p class="lead">A platform for doctors, patients and hospitals that links care plans, medication, appointments and readings from home. It is in development and has not been released.</p>
+        <div class="actions">
+            <a class="btn btn-solid" href="https://healthapp.gagneet.com/">Open the healthcare app</a>
+        </div>
+        <p style="margin-top:1.2rem;max-width:43rem">The app may be offline, because I pause it when it isn’t in use to save server resources. <a href="mailto:gagneet@gagneet.com" style="color:#fff">Email me</a> if you’d like a demo.</p>
+    </div>
+</div>
+
+<section>
+    <div class="wrap">
+        <h2>What it is designed to do</h2>
+        <p class="intro">Most care happens at home. The platform keeps the doctor’s plan and the patient’s day in the same place.</p>
+        <dl class="rows">
+            <div><dt>Care plans</dt><dd>Doctors build a plan from templates; patients see what to do next.</dd></div>
+            <div><dt>Medication safety</dt><dd>Drug interactions and allergies are checked when a medicine is prescribed.</dd></div>
+            <div><dt>Video consultations</dt><dd>Booking, the call and the notes in one place.</dd></div>
+            <div><dt>Lab tests</dt><dd>Orders and results, with alerts for critical values.</dd></div>
+            <div><dt>Readings from home</dt><dd>Data from connected devices, with alerts.</dd></div>
+            <div><dt>Reminders</dt><dd>For medicines, appointments and vital signs.</dd></div>
+        </dl>
+    </div>
+</section>
+
+<section class="band">
+    <div class="wrap">
+        <h2>Decisions that shaped it</h2>
+        <p class="intro">Health software earns trust slowly, so the foundations came before the launch.</p>
+        <dl class="claims">
+            <div><dt>Change architecture early</dt><dd>The first build had a separate server and website. It was rebuilt as one application before there were patients to move.</dd></div>
+            <div><dt>Limit who sees what</dt><dd>Doctors, patients, hospitals and administrators have separate access, and activity is logged.</dd></div>
+            <div><dt>Describe the servers in code</dt><dd>Environments are created from Terraform and container files, so they can be rebuilt and reviewed.</dd></div>
+            <div><dt>Publish the gaps internally</dt><dd>Known problems are kept in a ranked list, with a proposed fix for each.</dd></div>
+        </dl>
+    </div>
+</section>
+
+<section>
+    <div class="wrap two">
+        <div>
+            <h2>How it is built</h2>
+            <table style="margin-top:1rem">
+                <tbody>
+                    <tr><th scope="row">Application</th><td>Next.js, React and TypeScript</td></tr>
+                    <tr><th scope="row">Data</th><td>PostgreSQL with Prisma, and Redis</td></tr>
+                    <tr><th scope="row">Video</th><td>WebRTC</td></tr>
+                    <tr><th scope="row">Hosting</th><td>Docker, Kubernetes manifests, and Terraform for Azure</td></tr>
+                    <tr><th scope="row">Checks</th><td>Jest and Playwright</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div>
+            <h2>Where it stands</h2>
+            <ul class="plain" style="margin-top:1.4rem">
+                <li>In development. The app is a preview, not a released product.</li>
+                <li>It has not been used with real patients.</li>
+                <li>The source code is private.</li>
+            </ul>
+        </div>
+    </div>
+</section>
+</main>
+
+<footer>
+    <div class="wrap">
+        <h2>Product overviews</h2>
+        <ul>
+            <li><a href="strataos.html">StrataOS</a></li>
+            <li><a href="aetherlearn.html">AetherLearn</a></li>
+            <li><a href="property-calculator.html">Property Calculator</a></li>
+            <li><a href="retirement-calculator.html">Retirement Calculator</a></li>
+            <li><a href="home-expenses.html">Home Expenses</a></li>
+            <li><a href="skillsapien.html">SkillSapien</a></li>
+            <li><a href="hamees-attire.html">Hamees Attire</a></li>
+            <li><a href="healthcare-platform.html">Healthcare Platform</a></li>
+            <li><a href="repository-lens.html">Repository Lens</a></li>
+            <li><a href="lan-inspector.html">LanInspector</a></li>
+        </ul>
+        <p>&copy; 2026 Gagneet Singh. <a href="mailto:gagneet@gagneet.com">Email</a>, <a href="https://linkedin.com/in/gagneet">LinkedIn</a>, <a href="https://github.com/gagneet">GitHub</a></p>
+    </div>
+</footer>
+</body>
+</html>

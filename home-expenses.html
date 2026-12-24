@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="src/site-1.js"></script>
+    <title>Home Expenses | Bank statements turned into a household ledger</title>
+    <meta name="description" content="A private household finance app that reads Australian bank statement PDFs, matches transfers and refunds, and reports spending and net worth.">
+    <meta name="author" content="Gagneet Singh">
+    <link rel="canonical" href="https://gagneet.com/home-expenses.html">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://gagneet.com/home-expenses.html">
+    <meta property="og:title" content="Home Expenses | Bank statements turned into a household ledger">
+    <meta property="og:description" content="A private household finance app that reads Australian bank statement PDFs, matches transfers and refunds, and reports spending and net worth.">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "Home Expenses",
+      "description": "A private household finance app that reads Australian bank statement PDFs, matches transfers and refunds, and reports spending and net worth.",
+      "url": "https://gagneet.com/home-expenses.html",
+      "applicationCategory": "FinanceApplication",
+      "author": { "@type": "Person", "name": "Gagneet Singh", "url": "https://gagneet.com" }
+    }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;700;800&family=Red+Hat+Mono:wght@400;600&family=Red+Hat+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="src/site-1.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+    <div class="wrap">
+        <a href="index.html" class="brand">Gagneet Singh</a>
+        <nav aria-label="Main">
+            <a href="index.html#products">Products</a>
+            <a href="index.html#leadership">Leadership</a>
+            <a href="index.html#ai">AI delivery</a>
+            <a href="index.html#security">Security</a>
+            <a href="index.html#experience">Experience</a>
+            <a href="index.html#contact">Contact</a>
+        </nav>
+        <button id="theme-toggle" class="icon-btn" aria-label="Switch between light and dark">
+            <svg class="icon-sun" width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path stroke-linecap="round" d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+            <svg class="icon-moon" width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+    </div>
+</header>
+
+<main id="main">
+<div class="hero" style="--hero:#214a55">
+    <div class="wrap">
+        <p class="name">Home Expenses</p>
+        <h1>Turn a drawer of bank statements into one household ledger</h1>
+        <p class="lead">Home Expenses reads statement PDFs from four Australian banks, sorts the transactions and shows where the money went. I built it for my own household, and it runs privately.</p>
+        <div class="actions">
+            <a class="btn btn-solid" href="mailto:gagneet@gagneet.com">Ask for a demonstration</a>
+        </div>
+    </div>
+</div>
+
+<section>
+    <div class="wrap">
+        <h2>What it does</h2>
+        <p class="intro">The hard part is not adding up. It is knowing that a card payment is not spending, and that a refund is not income.</p>
+        <dl class="rows">
+            <div><dt>Reads PDF statements</dt><dd>AMEX, CBA, ING and uBank, each with its own parser.</dd></div>
+            <div><dt>Refuses duplicates</dt><dd>A file or transaction that has already been imported is recognised and skipped.</dd></div>
+            <div><dt>Matches transfers</dt><dd>Money moved between your own accounts is linked, so it is never counted twice.</dd></div>
+            <div><dt>Finds refunds and subscriptions</dt><dd>Refunds are suggested for review; repeating payments are listed.</dd></div>
+            <div><dt>Tracks net worth</dt><dd>Cash, investments, super, property and debts over 12 months.</dd></div>
+            <div><dt>Handles properties</dt><dd>Income, costs and deductions for each investment property.</dd></div>
+        </dl>
+    </div>
+</section>
+
+<section class="band">
+    <div class="wrap">
+        <h2>Decisions that shaped it</h2>
+        <p class="intro">It holds the most private data in the portfolio, so it is also the most closed.</p>
+        <dl class="claims">
+            <div><dt>Keep it closed</dt><dd>Registration is switched off at both the app and the web server, and repeated failed sign-ins are slowed down.</dd></div>
+            <div><dt>Review before it counts</dt><dd>Bulk uploads wait in a holding area until someone approves them.</dd></div>
+            <div><dt>One set of ledger rules</dt><dd>Every report reads the same ledger code, so the dashboard and the yearly total agree.</dd></div>
+            <div><dt>Test on real history</dt><dd>The import was checked against more than 10,000 real transactions, not only tidy samples.</dd></div>
+        </dl>
+    </div>
+</section>
+
+<section>
+    <div class="wrap two">
+        <div>
+            <h2>How it is built</h2>
+            <table style="margin-top:1rem">
+                <tbody>
+                    <tr><th scope="row">Application</th><td>Next.js 16 and TypeScript</td></tr>
+                    <tr><th scope="row">Statement reader</th><td>A separate Python and FastAPI service</td></tr>
+                    <tr><th scope="row">Data</th><td>PostgreSQL with Prisma</td></tr>
+                    <tr><th scope="row">Checks</th><td>800+ automated tests in Jest and pytest</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div>
+            <h2>Where it stands</h2>
+            <ul class="plain" style="margin-top:1.4rem">
+                <li>Used by one household. There is no public version.</li>
+                <li>It reads statements from four banks.</li>
+                <li>The source code is private.</li>
+            </ul>
+        </div>
+    </div>
+</section>
+</main>
+
+<footer>
+    <div class="wrap">
+        <h2>Product overviews</h2>
+        <ul>
+            <li><a href="strataos.html">StrataOS</a></li>
+            <li><a href="aetherlearn.html">AetherLearn</a></li>
+            <li><a href="property-calculator.html">Property Calculator</a></li>
+            <li><a href="retirement-calculator.html">Retirement Calculator</a></li>
+            <li><a href="home-expenses.html">Home Expenses</a></li>
+            <li><a href="skillsapien.html">SkillSapien</a></li>
+            <li><a href="hamees-attire.html">Hamees Attire</a></li>
+            <li><a href="healthcare-platform.html">Healthcare Platform</a></li>
+            <li><a href="repository-lens.html">Repository Lens</a></li>
+            <li><a href="lan-inspector.html">LanInspector</a></li>
+        </ul>
+        <p>&copy; 2026 Gagneet Singh. <a href="mailto:gagneet@gagneet.com">Email</a>, <a href="https://linkedin.com/in/gagneet">LinkedIn</a>, <a href="https://github.com/gagneet">GitHub</a></p>
+    </div>
+</footer>
+</body>
+</html>

@@ -47,10 +47,10 @@ AI career and learning platform: CV parsing, profile building, courses, cohort l
 - **Technologies:** Next.js 16, TypeScript, Prisma 7, PostgreSQL 16, NextAuth, PM2, Cloudflare Tunnel
 - **Engineering:** 900+ Vitest tests. Order-tracking links are signed and expire after 30 minutes. Enquiry forms are rate-limited and use honeypots. The marketing site has no database access.
 
-### 📈 Personal Finance Tools: [Retirement](https://retirement.gagneet.com), [Mortgage](https://mortgage.gagneet.com) & [Investment Property](https://property.gagneet.com)
-- **Retirement Calculator:** Privacy-first planner that runs entirely in the browser. Models super (SG caps, Division 293), the Age Pension, investment property and healthcare, with Monte Carlo runs reporting median, p10 and p90 outcomes. 2,500+ Jest tests.
-- **Home Expenses:** Imports AMEX, CBA, ING and uBank statement PDFs, blocks duplicate uploads by SHA-256 hash, detects transfers, refunds and subscriptions. Validated against 10,000+ real transactions.
-- **Mortgage & Property:** LVR and LMI, stamp duty for NSW/VIC/QLD, offset accounts, rate-change amortisation, cash flow and tax deductions.
+### 📈 Personal Finance Tools: [Property](https://gagneet.com/property-calculator.html), [Retirement](https://gagneet.com/retirement-calculator.html) & [Home Expenses](https://gagneet.com/home-expenses.html)
+- **[Property Calculator](https://mortgage.gagneet.com):** Fill in one sentence and see what an Australian investment property costs each week, with nothing assumed to grow. Covers the loan, strata, land tax, income tax and selling, and checks a real loan against the bank's statement. FastAPI and Next.js, [open source](https://github.com/gagneet/mortgage-calculator).
+- **[Retirement Calculator](https://retirement.gagneet.com):** Calculated on your own device. Models super, the Age Pension, property and healthcare across hundreds of simulated futures. 6,000+ automated tests.
+- **Home Expenses:** Imports AMEX, CBA, ING and uBank statement PDFs, blocks duplicate uploads, and detects transfers, refunds and subscriptions. Validated against 10,000+ real transactions. Private use.
 
 ### 🏥 Healthcare Platform
 Next.js patient management and adherence app, deployed with Terraform/Azure IaC, Docker, Kubernetes manifests, blue/green pipelines and automated SSL.
@@ -81,10 +81,16 @@ A .NET 8 desktop app and CLI for networks you own. Packet capture with BPF filte
 
 ## 🏢 Enterprise Experience
 
-- **Microsoft:** Enterprise automation. Test and release automation for enterprise products.
-- **Yahoo!:** Performance engineering. Load, stress and capacity testing for high-traffic web properties.
+- **Federal Government:** Subject matter leader on multiple security and DevOps projects.
+- **SAI Global:** Head of DevOps and QA.
+- **Suncorp:** Project Manager, Technical.
+- **Landis+Gyr:** Technical Expert in a team of more than 14 engineers.
+- **Solidcore/McAfee:** Associate Manager of eight full-time staff and four interns.
+- **Microsoft:** Lead Software Development Engineer. Test and release automation for enterprise products.
+- **Oracle:** Lead Developer. CI/CD, infrastructure automation and release engineering.
+- **Yahoo!:** Technical Lead. Load, stress and capacity testing for high-traffic web properties.
 - **Macromedia / Adobe:** Quality engineering. Test strategy, automation and release sign-off for creative and web tooling.
-- **Oracle:** DevOps leadership. CI/CD, infrastructure automation and release engineering.
+- **Plutora**
 
 ---
 
@@ -158,7 +164,7 @@ A .NET 8 desktop app and CLI for networks you own. Packet capture with BPF filte
 
 ## 🌟 Professional Highlights
 
-🏢 **Enterprise Experience:** Microsoft Corporation, Yahoo!, Macromedia/Adobe, Oracle.
+🏢 **Enterprise Experience:** Microsoft, Oracle, Yahoo!, Macromedia/Adobe, McAfee, Landis+Gyr, Suncorp, SAI Global, Plutora and Federal Government.
 💼 **Startups:** Product and engineering lead across financial and education startups.
 🌏 **Global Leadership:** Tech lead positions across US, Australia, Switzerland, and India.
 🚀 **Entrepreneurship:** Co-founder & CTO at Skillsapien.com.
