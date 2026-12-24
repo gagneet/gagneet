@@ -39,7 +39,7 @@ Right now I work across a few **financial and education startups**, owning produ
 - **Technologies:** Next.js 16, React 19, FastAPI, PostgreSQL (row-level security), MongoDB, Redis/ARQ, Temporal, k6, Playwright
 - **Engineering:** 14,000+ backend tests. Every building is an isolated tenant. Money is stored as integer cents, and records are soft-archived for 7 years. The MongoDB → PostgreSQL move uses a shadow-read cutover checked against live data.
 
-### 🧠 [SkillSapien](https://skillsapien.com): Co-founder & CTO
+### 🧠 [SkillSapien](https://skillsapien.com), a Sapien Ventures company: Director & CTO
 AI career and learning platform: CV parsing, profile building, courses, cohort learning with live sessions, a job board with matching, mentorship and gamified skill tracking. Rebuilt in 2026 as v2 on Next.js 16, Express 5 and PostgreSQL 18. Business-methods patent filed for its skill-matching system.
 
 ### 🧵 [Hamees Attire](https://hamees.gagneet.com): Tailoring Inventory & Order Management
@@ -167,7 +167,7 @@ A .NET 8 desktop app and CLI for networks you own. Packet capture with BPF filte
 🏢 **Enterprise Experience:** Microsoft, Oracle, Yahoo!, Macromedia/Adobe, McAfee, Landis+Gyr, Suncorp, SAI Global, Plutora and Federal Government.
 💼 **Startups:** Product and engineering lead across financial and education startups.
 🌏 **Global Leadership:** Tech lead positions across US, Australia, Switzerland, and India.
-🚀 **Entrepreneurship:** Co-founder & CTO at Skillsapien.com.
+🚀 **Entrepreneurship:** Co-founder, Director & CTO at SkillSapien, a Sapien Ventures company.
 🎓 **Education:** UNSW Business School background.
 📄 **Innovation:** Business methods patent filing for unique skill matching systems.
 
