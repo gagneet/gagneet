@@ -1,5 +1,5 @@
 /* Loaded in <head>, before the page is drawn, so the right theme shows at once.
-   Files in src/ are cached for a year: after a change, rename to site-2.js in every page. */
+   Files in src/ are cached for a year: after a change, rename to overview-2.js in every page. */
 (function () {
     var root = document.documentElement, stored = null;
     try { stored = localStorage.getItem('theme'); } catch (e) { /* storage blocked */ }

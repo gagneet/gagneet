@@ -17,12 +17,13 @@ There is no build, no package manager, no lint and no tests. To preview the site
 
 ## Website architecture
 
-Plain HTML pages with one shared stylesheet and one shared script. No Tailwind, no build step.
+The owner wants a developer and creator look: purple gradient hero, robot and panda GIFs, gradient project cards with metrics, tech pills. A plain corporate redesign was rejected in December 2026. Enhance this design, don't replace it.
 
-- **Pages**: `index.html` (leadership profile and product register) and one overview page per product: `strataos`, `aetherlearn`, `property-calculator`, `retirement-calculator`, `home-expenses`, `skillsapien`, `hamees-attire`, `healthcare-platform`, `repository-lens`, `lan-inspector`. `index.html` links only to overview pages. Only an overview page links to the live product or its public source.
-- **Shared files are cached for a year**: `src/site-1.css`, `src/site-1.js` and every image. To change one, save it under a new name (`site-2.css`) and update every page.
-- **Header and footer are repeated in every page**, so change them in all of them. The footer lists every product.
-- **Theming**: light is the default (`:root`); `data-theme="dark"` on `<html>` overrides the variables. `site-1.js` loads in `<head>` without `defer`, so the right theme shows at once, and it also handles `#theme-toggle`. Use the CSS variables for new styles. An overview page sets its hero colour with `style="--hero:#..."`.
+- **`index.html`** holds everything inline: Tailwind Play CDN plus custom CSS and script. Cards link to overview pages, never straight to an app. The hero terminal (`#term-out`, `#term-form`) reads product names from its own list of links, so a new product only needs a line there. Use the `.reveal` class for scroll-in.
+- **Overview pages**: `strataos`, `aetherlearn`, `property-calculator`, `retirement-calculator`, `home-expenses`, `skillsapien`, `hamees-attire`, `healthcare-platform` and `lan-inspector` share `src/overview-1.css` and `src/overview-1.js`. Set hero colours with `--hero-a` and `--hero-b` on the hero; use the product's card gradient, darkened if white text fails contrast. Only overview pages link to the live product or its public source. `repository-lens.html` is standalone with its own inline styles.
+- **Files in `src/` are cached for a year.** To change one, save it under a new name and update every page that uses it.
+- **Header and footer are repeated in every overview page**, so change them in all of them. The footer lists every product.
+- **Theming**: light is the default (`:root`); `data-theme="dark"` on `<html>` overrides the variables. The same variables are in `index.html`, `repository-lens.html` and `src/overview-1.css`: change all three.
 - **Claims must be true**: figures come from the product repositories (test counts, commits, AI co-author share). Check them again before changing them, and don't link to a private product. Hamees Attire and the healthcare app are often paused to save server resources: keep their links and the note that says so, even when they return 502.
 - **SEO/ads**: each page has its own meta, canonical, Open Graph and JSON-LD. The AdSense script is only in `index.html`, and `ads.txt` must keep the matching publisher id (`pub-1599099437795468`). A new page needs an entry in `sitemap.xml`; bump `lastmod` when content changes.
 

@@ -1,10 +1,17 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <script>
+        /* Theme init — prevents flash of wrong theme */
+        (function() {
+            var stored = localStorage.getItem('theme');
+            var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            var theme = stored || (prefersDark ? 'dark' : 'light');
+            if (theme === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+        })();
+    </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <script src="src/site-1.js"></script>
-    <script src="src/site-1.js"></script>
     <title>Repository Lens | See how a codebase connects</title>
     <meta name="description" content="Repository Lens reads a repository without running it and shows which page calls which endpoint, which function runs behind it, and which table it touches. Interactive map, change impact, security findings and SARIF.">
     <meta name="author" content="Gagneet Singh">
@@ -26,35 +33,161 @@
     }
     </script>
 
+    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;700;800&family=Red+Hat+Mono:wght@400;600&family=Red+Hat+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="src/site-1.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        /* Theme variables are the same as in index.html: change both together. */
+        :root {
+            /* Light theme (default) */
+            --bg-primary:   #f8fafc;
+            --bg-secondary: #ffffff;
+            --bg-alt:       #f1f5f9;
+            --bg-card:      #ffffff;
+            --bg-nav:       rgba(255,255,255,0.88);
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --text-muted:   #94a3b8;
+            --border:       #e2e8f0;
+            --border-subtle: rgba(0,0,0,0.06);
+            --accent:       #7c3aed;
+            --accent-hover: #6d28d9;
+            --accent-light: #a78bfa;
+            --accent2:      #6366f1;
+            --shadow-sm:    0 1px 3px rgba(0,0,0,0.08);
+            --shadow-md:    0 4px 16px rgba(0,0,0,0.1);
+            --shadow-lg:    0 20px 40px rgba(0,0,0,0.12);
+            --grid-color:   rgba(0,0,0,0.05);
+            --orb1:         rgba(124,58,237,0.07);
+            --orb2:         rgba(99,102,241,0.05);
+        }
+        [data-theme="dark"] {
+            --bg-primary:   #080e1a;
+            --bg-secondary: #0f1829;
+            --bg-alt:       #111f35;
+            --bg-card:      #111f35;
+            --bg-nav:       rgba(8,14,26,0.9);
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --text-muted:   #64748b;
+            --border:       #1e3050;
+            --border-subtle: rgba(255,255,255,0.06);
+            --accent:       #a78bfa;
+            --accent-hover: #c4b5fd;
+            --accent-light: #c4b5fd;
+            --accent2:      #818cf8;
+            --shadow-sm:    0 1px 3px rgba(0,0,0,0.4);
+            --shadow-md:    0 4px 16px rgba(0,0,0,0.5);
+            --shadow-lg:    0 20px 40px rgba(0,0,0,0.7);
+            --grid-color:   rgba(255,255,255,0.04);
+            --orb1:         rgba(167,139,250,0.1);
+            --orb2:         rgba(129,140,248,0.07);
+        }
+        *, *::before, *::after { box-sizing: border-box; }
+        html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+        body { margin: 0; font-family: 'Inter', sans-serif; font-size: 1rem; line-height: 1.7; background: var(--bg-primary); color: var(--text-primary); }
+        a { color: var(--accent); }
+        a:focus-visible, button:focus-visible, pre:focus-visible, .scroll:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+        h1, h2, h3, p { margin: 0; }
+        code, pre { font-family: 'JetBrains Mono', monospace; }
+        code { font-size: 0.86em; }
+        .wrap { max-width: 72rem; margin: 0 auto; padding: 0 1.5rem; }
+
+        header { position: sticky; top: 0; z-index: 5; background: var(--bg-nav); backdrop-filter: blur(20px); border-bottom: 1px solid var(--border); }
+        header .wrap { height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+        .brand { font-weight: 700; color: var(--text-primary); text-decoration: none; white-space: nowrap; }
+        .brand span { color: var(--accent); }
+        nav { display: flex; align-items: center; gap: 1.4rem; }
+        nav a { color: var(--text-secondary); text-decoration: none; font-size: 0.875rem; font-weight: 500; }
+        nav a:hover { color: var(--accent); }
+        .icon-btn { width: 36px; height: 36px; border-radius: 0.5rem; border: 1px solid var(--border); background: var(--bg-card); color: var(--text-secondary); cursor: pointer; display: flex; align-items: center; justify-content: center; }
+        .icon-sun { display: none; }
+        [data-theme="dark"] .icon-sun { display: block; }
+        [data-theme="dark"] .icon-moon { display: none; }
+
+        .hero { background: linear-gradient(140deg, #1e1b4b 0%, #2e2575 40%, #4c1d95 100%); color: #fff; padding: 4.5rem 0 11rem; }
+        .hero h1 { font-size: clamp(2.3rem, 6vw, 3.8rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.08; max-width: 15em; text-wrap: balance; }
+        .hero .name { font-weight: 600; color: #c4b5fd; margin-bottom: 0.9rem; }
+        .hero .lead { font-size: 1.12rem; color: #d9dcf0; max-width: 40rem; margin: 1.3rem 0 2rem; }
+        .actions { display: flex; flex-wrap: wrap; gap: 0.8rem; }
+        .btn { padding: 0.7rem 1.4rem; border-radius: 0.6rem; font-weight: 600; font-size: 0.93rem; text-decoration: none; border: 2px solid #fff; }
+        .btn-solid { background: #fff; color: #5b21b6; }
+        .btn-solid:hover { background: #ede9fe; }
+        .btn-line { color: #fff; border-color: rgba(255,255,255,0.5); }
+        .btn-line:hover { border-color: #fff; }
+        .hero a:focus-visible { outline-color: #fff; }
+
+        figure { margin: 0; }
+        figure img { display: block; width: 100%; height: auto; border-radius: 0.75rem; border: 1px solid var(--border); box-shadow: var(--shadow-lg); }
+        figcaption { margin-top: 0.8rem; font-size: 0.88rem; color: var(--text-secondary); }
+        .hero-shot { margin-top: -8.5rem; }
+
+        section { padding: 4.5rem 0 0; }
+        section:last-of-type { padding-bottom: 5rem; }
+        h2 { font-size: clamp(1.6rem, 3.5vw, 2.2rem); font-weight: 800; letter-spacing: -0.025em; line-height: 1.2; text-wrap: balance; }
+        h3 { font-size: 1.02rem; font-weight: 700; }
+        .intro { color: var(--text-secondary); max-width: 44rem; margin: 0.8rem 0 2rem; }
+        .two { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 2.5rem; align-items: start; }
+        .muted { color: var(--text-secondary); }
+        .two p + p { margin-top: 1rem; }
+
+        .rows { display: grid; grid-template-columns: 1fr 1fr; gap: 0 2.5rem; margin: 0; }
+        .rows > div { border-top: 1px solid var(--border); padding: 1.1rem 0; }
+        .rows dt { font-weight: 700; }
+        .rows dd { margin: 0.25rem 0 0; color: var(--text-secondary); font-size: 0.94rem; }
+
+        pre { margin: 0; padding: 1.25rem 1.4rem; background: #0f172a; color: #e2e8f0; border: 1px solid var(--border); border-radius: 0.75rem; overflow-x: auto; font-size: 0.82rem; line-height: 1.75; }
+        pre b { color: #c4b5fd; font-weight: 600; }
+
+        .scroll { overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+        th, td { text-align: left; vertical-align: top; padding: 0.75rem 1.25rem 0.75rem 0; border-bottom: 1px solid var(--border); }
+        thead th { font-weight: 600; color: var(--text-secondary); font-size: 0.85rem; }
+        tbody th { font-weight: 600; white-space: nowrap; }
+        td { color: var(--text-secondary); }
+        .group th { padding-top: 1.8rem; font-size: 1.02rem; font-weight: 700; }
+
+        ul.plain { margin: 0; padding-left: 1.15rem; color: var(--text-secondary); }
+        ul.plain li + li { margin-top: 0.55rem; }
+        footer { border-top: 1px solid var(--border); padding: 2rem 0; font-size: 0.86rem; color: var(--text-secondary); }
+        footer .wrap { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; justify-content: space-between; }
+
+        @media (max-width: 768px) {
+            nav a { display: none; }
+            .two, .rows { grid-template-columns: minmax(0,1fr); }
+            .hero { padding: 3rem 0 6rem; }
+            .hero-shot { margin-top: -4rem; }
+        }
+        @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    </style>
 </head>
 <body>
 
-<a class="skip" href="#main">Skip to content</a>
-<a class="skip" href="#main">Skip to content</a>
 <header>
     <div class="wrap">
-        <a href="index.html" class="brand">Gagneet Singh</a>
-        <nav aria-label="Main">
-            <a href="index.html#products">Products</a>
-            <a href="index.html#leadership">Leadership</a>
-            <a href="index.html#ai">AI delivery</a>
-            <a href="index.html#security">Security</a>
-            <a href="index.html#experience">Experience</a>
-            <a href="index.html#contact">Contact</a>
+        <a href="index.html" class="brand">Gagneet <span>Singh</span></a>
+        <nav aria-label="Page">
+            <a href="#map">Map</a>
+            <a href="#impact">Impact</a>
+            <a href="#findings">Findings</a>
+            <a href="#commands">Commands</a>
+            <a href="#languages">Languages</a>
+            <a href="#start">Using it</a>
+            <button id="theme-toggle" class="icon-btn" aria-label="Toggle theme">
+                <svg class="icon-sun" width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="5"/><path stroke-linecap="round" d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+                </svg>
+                <svg class="icon-moon" width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                </svg>
+            </button>
         </nav>
-        <button id="theme-toggle" class="icon-btn" aria-label="Switch between light and dark">
-            <svg class="icon-sun" width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path stroke-linecap="round" d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
-            <svg class="icon-moon" width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-        </button>
     </div>
 </header>
 
-<main id="main">
-<div class="hero has-shot" style="--hero:#2c2f63">
+<main>
+<div class="hero">
     <div class="wrap">
         <p class="name">Repository Lens</p>
         <h1>See how a codebase connects before you change it</h1>
@@ -266,21 +399,20 @@ $ <b>repolens report</b></pre>
 
 <footer>
     <div class="wrap">
-        <h2>Product overviews</h2>
-        <ul>
-            <li><a href="strataos.html">StrataOS</a></li>
-            <li><a href="aetherlearn.html">AetherLearn</a></li>
-            <li><a href="property-calculator.html">Property Calculator</a></li>
-            <li><a href="retirement-calculator.html">Retirement Calculator</a></li>
-            <li><a href="home-expenses.html">Home Expenses</a></li>
-            <li><a href="skillsapien.html">SkillSapien</a></li>
-            <li><a href="hamees-attire.html">Hamees Attire</a></li>
-            <li><a href="healthcare-platform.html">Healthcare Platform</a></li>
-            <li><a href="repository-lens.html">Repository Lens</a></li>
-            <li><a href="lan-inspector.html">LanInspector</a></li>
-        </ul>
-        <p>&copy; 2026 Gagneet Singh. <a href="mailto:gagneet@gagneet.com">Email</a>, <a href="https://linkedin.com/in/gagneet">LinkedIn</a>, <a href="https://github.com/gagneet">GitHub</a></p>
+        <span>&copy; 2026 Gagneet Singh</span>
+        <span><a href="index.html#projects">More projects</a></span>
     </div>
 </footer>
+
+<script>
+    /* Same behaviour and storage key as index.html */
+    document.getElementById('theme-toggle').addEventListener('click', function() {
+        var root = document.documentElement;
+        var isDark = root.getAttribute('data-theme') === 'dark';
+        if (isDark) root.removeAttribute('data-theme');
+        else root.setAttribute('data-theme', 'dark');
+        localStorage.setItem('theme', isDark ? 'light' : 'dark');
+    });
+</script>
 </body>
 </html>
