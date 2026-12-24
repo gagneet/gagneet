@@ -81,15 +81,15 @@ A .NET 8 desktop app and CLI for networks you own. Packet capture with BPF filte
 
 ## 🏢 Enterprise Experience
 
-- **Federal Government:** Subject matter leader on multiple security and DevOps projects.
-- **SAI Global:** Head of DevOps and QA.
-- **Suncorp:** Project Manager, Technical.
-- **Landis+Gyr:** Technical Expert in a team of more than 14 engineers.
-- **Solidcore/McAfee:** Associate Manager of eight full-time staff and four interns.
+- **Federal Government:** Subject matter leader. Security and DevOps across multiple projects.
+- **SAI Global:** Head of DevOps and QA. Release pipelines to AWS and Azure for three divisions, with a QA team of 14.
+- **Suncorp:** Project Manager, Technical. A shared customer data warehouse, and test automation for faster releases.
+- **Landis+Gyr:** Technical Architect and Expert. Smart meters, leading more than 14 engineers.
+- **Solidcore/McAfee:** Associate Manager. A team of eight full-time staff and four interns.
 - **Microsoft:** Lead Software Development Engineer. Test and release automation for enterprise products.
 - **Oracle:** Lead Developer. CI/CD, infrastructure automation and release engineering.
-- **Yahoo!:** Technical Lead. Load, stress and capacity testing for high-traffic web properties.
-- **Macromedia / Adobe:** Quality engineering. Test strategy, automation and release sign-off for creative and web tooling.
+- **Yahoo!:** Technical Lead. Load and capacity testing for high-traffic sites.
+- **Macromedia and Adobe:** Software Engineer, Quality Engineering. Test automation and release sign-off for creative and web tools.
 - **Plutora**
 
 ---
