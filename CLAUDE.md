@@ -13,7 +13,7 @@ It also holds ops notes for the self-hosted server (`PM2_QUICK_REFERENCE.md`, `M
 
 There is no build, no package manager, no lint and no tests. To preview the site, open `index.html` or serve the folder (`python3 -m http.server`).
 
-**Saving is deploying.** nginx on this server serves this folder directly as gagneet.com, so a saved edit is live at once, before any commit. Draft unfinished work outside the folder. Only `.md`, `.bak` and hidden files are blocked (in `/etc/nginx/sites-available/gagneet`); any other file saved here is public.
+**Saving is deploying.** nginx on this server serves this folder directly as gagneet.com, so a saved edit is live at once, before any commit. Draft unfinished work outside the folder. Only `.md`, `.bak` and hidden files are blocked (in `/opt/homebrew/etc/nginx/servers/gagneet.conf` on the Mac, port 8086 behind the Cloudflare tunnel); any other file saved here is public.
 
 ## Website architecture
 
